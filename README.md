@@ -1,377 +1,457 @@
-# 19AI304-Fundamentals-of-C-Programming-2025-Odd-M5
-# IAPR-5- Module 5 - FoC
-## 9. Implementation of recursion.
-## 10. Implementation of programs using pointer arithmetic.
-# Ex.No:21
-  Implement a C program to demonstrate call by value and call by reference by swapping two integers using separate functions.
+# 19AI304-Fundamentals-of-C-Programming-2025-Odd-M6
+# IAPR-6- Module 6 - FoC
+## 11. Implementation of the concept of pointer to function.
+## 12. Implementation of programs using structure and union.
+## 13. Implementation of programs for different storage classes.
+# Ex.No:26
+  Develop a C program using static storage class in function with parameter and without return to display the incremental float values as indicated in the following output.
+| Input | Output                                       |
+|-------|----------------------------------------------|
+| 1     | 101.25&nbsp;&nbsp;201.50&nbsp;&nbsp;301.75&nbsp;&nbsp;402.00&nbsp;&nbsp;502.75 |
 # Date : 
 # Aim:
- To implement a C program that illustrates the difference between call by value and call by reference by swapping two integer variables using two separate functions.
+To develop a C program using the static storage class in a function with a parameter and without a return value to display the required output.
 # Algorithm:
 ### Step 1:
   Start
 ### Step 2: 
   Include the standard input-output library: #include<stdio.h>.
 ### Step 3:
-  Declare two functions:
-  - `swapv(int, int)` for swapping using call by value  
-  - `swapr(int *, int *)` for swapping using call by reference
-### Step 4: 
-  In the `main()` function, declare two integer variables `a` and `b` and initialize them with values (e.g., 10 and 20).
-### Step 5: 
-  Print the values of `a` and `b` before calling `swapv()`.
-### Step 6: 
-  Call the function `swapv(a, b)` and print the values of `a` and `b` after the function call to show that call by value does not change the original values.
-### Step 7: 
-  Print the values of `a` and `b` before calling `swapr()`.
-### Step 8: 
-  Call the function `swapr(&a, &b)` using the addresses of `a` and `b`.
-### Step 9: 
-  Print the values of `a` and `b` after the `swapr()` function call to show that call by reference successfully swaps the original values.
-### Step 10: 
-  Inside `swapv(x, y)` function:
-  - **Step 10.1:** Swap the values of `x` and `y` using a temporary variable.  
-  - **Step 10.2:** Print the swapped values (formal parameters).
-### Step 11: 
-  Inside `swapr(*x, *y)` function:
-  - **Step 11.1:** Swap the values pointed to by `x` and `y`.  
-  - **Step 11.2:** Print the swapped values (affects actual parameters).
-### Step 12: 
+  a. Declare an integer variable `input` to store the user’s number.  
+  b. Inside the function `display(int n)`, declare a static float variable `base` and initialize it to 100.25.
+### Step 4:
+  Read an integer from the user and store it in `input`.
+### Step 5:
+  Call the function `display(input)` five times.
+### Step 6:
+  Inside the `display` function, for each call:  
+  a. Calculate the sum of `base` and `n`.  
+  b. Display the value.  
+  c. Increase the value of `base` by 100.25.
+### Step 7:
+  Repeat Step 6 for all function calls.
+### Step 8:
   Stop
 # Program:
+```
 #include <stdio.h>
 
-void swapByValue(int a, int b) {
-    int temp = a;
-    a = b;
-    b = temp;
-    printf("Inside swapByValue: a = %d, b = %d\n", a, b);
+void display(int n)
+{
+    static float base = 100.25;
+
+    printf("%.2f\t", base + n);
+    base += 100.25;
 }
 
-void swapByReference(int *a, int *b) {
-    int temp = *a;
-    *a = *b;
-    *b = temp;
-}
+int main()
+{
+    int input;
 
-int main() {
-    int x, y;
+    printf("Enter the input: ");
+    scanf("%d", &input);
 
-    printf("Enter two integers: ");
-    scanf("%d %d", &x, &y);
-
-    printf("\nOriginal values: x = %d, y = %d\n", x, y);
-
-    swapByValue(x, y);
-    printf("After swapByValue in main: x = %d, y = %d\n", x, y);
-
-    swapByReference(&x, &y);
-    printf("After swapByReference in main: x = %d, y = %d\n", x, y);
+    for (int i = 0; i < 5; i++)
+    {
+        display(input);
+    }
 
     return 0;
 }
-
+```
 # Output:
-Enter two integers: 10 20
-
-Original values: x = 10, y = 20
-Inside swapByValue: a = 20, b = 10
-After swapByValue in main: x = 10, y = 20
-After swapByReference in main: x = 20, y = 10
+<img width="1468" height="738" alt="Screenshot 2026-12-14 214922" src="https://github.com/user-attachments/assets/2227b49b-77d2-49e3-ba13-8536c8218fbc" />
 
 # Result: 
-  Thus, the program was implemented and executed successfully, and the required output was obtained.
+Thus, the program was implemented and executed successfully, and the required output was obtained.
 
 
-# 19AI304-Fundamentals-of-C-Programming-2025-Odd-M5
-# IAPR-5- Module 5 - FoC
-# Ex.No:22
-  Implement a C program to generate the Fibonacci series using a recursive function. The program should accept a positive integer n and display the first n terms of the Fibonacci sequence.
+# 19AI304-Fundamentals-of-C-Programming-2025-Odd-M6
+# IAPR-6- Module 6 - FoC
+# Ex.No:27
+  Implement a C program to perform arithmetic operations (addition, subtraction, multiplication, division) on two integers using function pointers. The user should input two numbers and select the desired operation from a menu.
 # Date : 
 # Aim:
-  To implement a C program that uses a recursive function to generate and display the Fibonacci series for a given number of terms.
+  To implement a C program that uses function pointers to perform arithmetic operations (add, subtract, multiply, divide) on two integers based on user choice.
 # Algorithm:
 ### Step 1:
   Start
 ### Step 2: 
   Include the standard input-output library: #include<stdio.h>.
 ### Step 3:
-  Declare a recursive function `fibo(int x)` that returns the Fibonacci number at position `x`.  
+  Declare four functions to perform arithmetic operations:  
+  - `add(int a, int b)`  
+  - `subtract(int a, int b)`  
+  - `multiply(int a, int b)`  
+  - `divide(int a, int b)`
 ### Step 4:
-  In the `main()` function, declare variables `n` and `i`.  
+  Declare a function pointer `int (*operation)(int, int)` to point to any of the arithmetic functions.
 ### Step 5:
-  Prompt the user to enter a positive integer `n`.  
+  Input two integers from the user (`num1` and `num2`).
 ### Step 6:
-  Read the value of `n`.  
+  Display a menu for the user to choose an operation:  
+  - Add  
+  - Subtract  
+  - Multiply  
+  - Divide
 ### Step 7:
-  Display a message indicating that the Fibonacci series of `n` terms will be printed.  
+  Read the user’s choice.
 ### Step 8:
-  Use a `for` loop from `i = 0` to `i < n` to:  
-  - **Step 8.1:** Call the recursive function `fibo(i)`  
-  - **Step 8.2:** Print the returned Fibonacci value  
+  Use a switch statement to assign the function pointer `operation` to the appropriate function based on the user’s choice.  
+  - **Step 8.1:** If the choice is 4 (divide), check if the second number is zero. If yes, display an error and terminate.  
+  - **Step 8.2:** If the choice is invalid, display an error and terminate.
 ### Step 9:
- Define the recursive function `fibo(x)` as follows:  
- - **Step 9.1:** If `x == 0` or `x == 1`, return `x`.  
- - **Step 9.2:** Otherwise, return `fibo(x - 1) + fibo(x - 2)`.  
+  Call the function using the function pointer and store the result in a variable `result`.
+### Step 10:
+  Display the result.
+### Step 11:
+  Stop
+# Program:
+```
+#include <stdio.h>
+
+int add(int a, int b)
+{
+    return a + b;
+}
+
+int subtract(int a, int b)
+{
+    return a - b;
+}
+
+int multiply(int a, int b)
+{
+    return a * b;
+}
+
+int divide(int a, int b)
+{
+    return a / b;
+}
+
+int main()
+{
+    int num1, num2, choice, result;
+    int (*operation)(int, int);
+
+    printf("Enter two numbers: ");
+    scanf("%d %d", &num1, &num2);
+
+    printf("\n1. Addition");
+    printf("\n2. Subtraction");
+    printf("\n3. Multiplication");
+    printf("\n4. Division");
+
+    printf("\nEnter your choice: ");
+    scanf("%d", &choice);
+
+    switch (choice)
+    {
+        case 1:
+            operation = add;
+            break;
+
+        case 2:
+            operation = subtract;
+            break;
+
+        case 3:
+            operation = multiply;
+            break;
+
+        case 4:
+            if (num2 == 0)
+            {
+                printf("Division by zero is not possible.");
+                return 0;
+            }
+            operation = divide;
+            break;
+
+        default:
+            printf("Invalid choice.");
+            return 0;
+    }
+
+    result = operation(num1, num2);
+
+    printf("Result = %d", result);
+
+    return 0;
+}
+```
+# Output:
+<img width="1475" height="752" alt="Screenshot 2026-12-14 214437" src="https://github.com/user-attachments/assets/e1b45428-287a-405a-bfe1-c13f3ff17d50" />
+
+# Result: 
+Thus, the program was implemented and executed successfully, and the required output was obtained.
+
+# 19AI304-Fundamentals-of-C-Programming-2025-Odd-M6
+# IAPR-6- Module 6 - FoC
+# Ex.No:28
+  Develop a C program to store details of n employees (employee number, name, and salary) using structures, and display the employee(s) with the highest salary.
+# Date : 
+# Aim:
+  To develop and implement a C program that uses a structure to store employee details (employee number, name, and salary) and determine the employee(s) with the highest salary.
+# Algorithm:
+### Step 1:
+  Start
+### Step 2: 
+  Include the standard input-output library: #include<stdio.h>.
+### Step 3:
+  Define a structure `employee` with the following members:  
+  - `eno` (employee number)  
+  - `ename` (employee name)  
+  - `salary` (employee salary)
+### Step 4:
+  Declare an array of structures to store details of multiple employees.
+### Step 5:
+  Input the number of employees, `n`.
+### Step 6:
+  For each employee (`i = 0` to `n-1`), do the following:  
+  - **Step 6.1:** Input employee number.  
+  - **Step 6.2:** Input employee name (allow spaces).  
+  - **Step 6.3:** Input employee salary.  
+  - **Step 6.4 (Optional):** Print the entered details for verification.
+### Step 7:
+  Initialize a variable `high` with the salary of the first employee.
+### Step 8:
+  For each employee (`i = 1` to `n-1`), do the following:  
+  - **Step 8.1:** Compare employee salary with `high`.  
+  - **Step 8.2:** If the salary is greater than `high`, update `high` with this salary.
+### Step 9:
+  Print the details of employee(s) whose salary matches `high`:  
+  - **Step 9.1:** Loop through all employees.  
+  - **Step 9.2:** If employee salary equals `high`, print employee number, name, and salary.
 ### Step 10:
   Stop
 # Program:
+```
 #include <stdio.h>
 
-int fibonacci(int n) {
-    if (n == 0) {
-        return 0;
-    } else if (n == 1) {
-        return 1;
-    } else {
-        return fibonacci(n - 1) + fibonacci(n - 2);
-    }
-}
+struct employee
+{
+    int eno;
+    char ename[50];
+    float salary;
+};
 
-int main() {
-    int n;
+int main()
+{
+    struct employee e[100];
+    int n, i;
+    float high;
 
-    printf("Enter the number of terms: ");
+    printf("Enter the number of employees: ");
     scanf("%d", &n);
 
-    if (n <= 0) {
-        printf("Please enter a positive integer.\n");
-        return 0;
+    for (i = 0; i < n; i++)
+    {
+        printf("\nEnter employee number: ");
+        scanf("%d", &e[i].eno);
+
+        printf("Enter employee name: ");
+        scanf(" %[^\n]", e[i].ename);
+
+        printf("Enter employee salary: ");
+        scanf("%f", &e[i].salary);
     }
 
-    printf("Fibonacci Series: ");
-    for (int i = 0; i < n; i++) {
-        printf("%d", fibonacci(i));
-        if (i < n - 1) {
-            printf(" ");
+    high = e[0].salary;
+
+    for (i = 1; i < n; i++)
+    {
+        if (e[i].salary > high)
+        {
+            high = e[i].salary;
         }
     }
-    printf("\n");
+
+    printf("\nEmployee(s) with highest salary:\n");
+
+    for (i = 0; i < n; i++)
+    {
+        if (e[i].salary == high)
+        {
+            printf("\nEmployee Number: %d", e[i].eno);
+            printf("\nEmployee Name: %s", e[i].ename);
+            printf("\nSalary: %.2f\n", e[i].salary);
+        }
+    }
 
     return 0;
 }
-
+```
 # Output:
-Enter the number of terms: 7
-Fibonacci Series: 0 1 1 2 3 5 8
+<img width="1461" height="747" alt="image" src="https://github.com/user-attachments/assets/912c1b50-7308-4ec0-b1a6-d9703a0c1788" />
 
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
 
-# 19AI304-Fundamentals-of-C-Programming-2025-Odd-M5
-# IAPR-5- Module 5 - FoC
-# Ex.No:23
-   Implement a C program to demonstrate recursion by printing a sequence of even or odd numbers from a given lower limit to an upper limit, with each recursive call progressing by 2.
+# 19AI304-Fundamentals-of-C-Programming-2025-Odd-M6
+# IAPR-6- Module 6 - FoC
+# Ex.No:29
+  Create the C program to calculate the present age of a person by passing structure as a reference.
 # Date : 
 # Aim:
-  To implement a C program that uses a recursive function to print even or odd numbers in a specified range based on the starting value provided by the user.
+  To create a C program that uses a structure to store the current date and birth date, and to calculate the person’s present age in years, months, and days by passing the structure as a reference.
 # Algorithm:
 ### Step 1:
   Start
 ### Step 2: 
-  Include the standard input-output library: #include<stdio.h>. 
+  Include the standard input-output library: #include<stdio.h>.
 ### Step 3:
-  Declare a recursive function `printEvenOdd(int cur, int limit)` to print numbers from `cur` to `limit` with a step of 2.
+  Define a structure named `date` with members to store:  
+  - Current date (`c_date`, `c_month`, `c_year`)  
+  - Birth date (`b_date`, `b_month`, `b_year`)  
+  - Calculated age (`cal_date`, `cal_month`, `cal_year`)
 ### Step 4:
-  In the `main()` function, declare two integer variables: `lowerLimit` and `upperLimit`.
+  Initialize a structure variable with the current date and birth date values.
 ### Step 5:
-  Prompt the user to enter the lower limit of the range.
+  Pass the structure variable to a function `findAge()` by reference.
 ### Step 6:
-  Read and store the lower limit.
+  Inside `findAge()`:  
+  - a. Declare an integer array `month[]` to store the number of days in each month.  
+  - b. If the birth date is greater than the current date:  
+     - Add the number of days of the previous month to the current date.  
+     - Decrease the current month by 1.  
+  - c. If the birth month is greater than the current month:  
+     - Decrease the current year by 1.  
+     - Add 12 to the current month.  
+  - d. Calculate the age in days, months, and years by subtracting the corresponding birth values from the current values.
 ### Step 7:
-  Prompt the user to enter the upper limit of the range.
+  Return the structure pointer containing the calculated age.
 ### Step 8:
-  Read and store the upper limit.
+  Display the calculated age (years, months, and days) in the `main` function.
 ### Step 9:
-  Display a message indicating that the even/odd numbers in the given range will be printed.
-### Step 10:
-  Call the recursive function `printEvenOdd(lowerLimit, upperLimit)`.
-### Step 11:
-  Inside the function `printEvenOdd(cur, limit)`:
-  - **Step 11.1:** If `cur > limit`, terminate the recursion.  
-  - **Step 11.2:** If `cur == limit`, print the value without a trailing comma.  
-  - **Step 11.3:** Otherwise, print the current value followed by a comma.  
-  - **Step 11.4:** Recursively call `printEvenOdd(cur + 2, limit)` to print the next number.
-### Step 12:
   Stop
 # Program:
+```
 #include <stdio.h>
 
-void printSequence(int current, int upper) {
-    if (current > upper) {
-        return;
+struct date
+{
+    int c_date, c_month, c_year;
+    int b_date, b_month, b_year;
+    int cal_date, cal_month, cal_year;
+};
+
+void findAge(struct date *d)
+{
+    int month[] = {31, 28, 31, 30, 31, 30,
+                   31, 31, 30, 31, 30, 31};
+
+    if ((d->c_year % 400 == 0) ||
+        (d->c_year % 4 == 0 && d->c_year % 100 != 0))
+    {
+        month[1] = 29;
     }
 
-    printf("%d ", current);
-    printSequence(current + 2, upper);
+    if (d->c_date < d->b_date)
+    {
+        int prev = (d->c_month + 10) % 12;
+        d->c_date += month[prev];
+        d->c_month--;
+    }
+
+    if (d->c_month < d->b_month)
+    {
+        d->c_month += 12;
+        d->c_year--;
+    }
+
+    d->cal_date = d->c_date - d->b_date;
+    d->cal_month = d->c_month - d->b_month;
+    d->cal_year = d->c_year - d->b_year;
 }
 
-int main() {
-    int lower, upper;
+int main()
+{
+    struct date d;
 
-    printf("Enter lower limit and upper limit: ");
-    scanf("%d %d", &lower, &upper);
+    printf("Enter current date (DD MM YYYY): ");
+    scanf("%d %d %d", &d.c_date, &d.c_month, &d.c_year);
 
-    if (lower % 2 == 0) {
-        printf("Even numbers from %d to %d: ", lower, upper);
-    } else {
-        printf("Odd numbers from %d to %d: ", lower, upper);
-    }
+    printf("Enter birth date (DD MM YYYY): ");
+    scanf("%d %d %d", &d.b_date, &d.b_month, &d.b_year);
 
-    printSequence(lower, upper);
-    printf("\n");
+    findAge(&d);
+
+    printf("\nPresent Age: ");
+    printf("%d years, %d months, %d days",
+           d.cal_year, d.cal_month, d.cal_date);
 
     return 0;
 }
-
+```
 # Output:
-Enter lower limit and upper limit: 2 10
-Even numbers from 2 to 10: 2 4 6 8 10
+<img width="1464" height="743" alt="image" src="https://github.com/user-attachments/assets/e7476671-2477-4f12-88fe-db9f33cae471" />
 
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
 
-# 19AI304-Fundamentals-of-C-Programming-2025-Odd-M5
-# IAPR-5- Module 5 - FoC
-# Ex.No:24
-   Implement a C program that dynamically allocates memory using calloc(), accepts integer inputs from the user, computes their sum, and prints the sum.
+# 19AI304-Fundamentals-of-C-Programming-2025-Odd-M6
+# IAPR-6- Module 6 - FoC
+# Ex.No:30
+  Build a C program to demonstrate the use of a pointer to a union. Store an integer value in a union, access it using a union pointer, and display it as both an integer and a character.
 # Date : 
 # Aim:
-  To implement a C program that dynamically allocates memory for an array of integers using calloc(), accepts elements from the user, computes their sum, and displays the sum.
+  To build a program in C that uses a pointer to a union to store an integer value and display it in both integer and character format.
 # Algorithm:
 ### Step 1:
   Start
 ### Step 2: 
-  Include the standard input-output library: #include<stdio.h>. 
+  Include the standard input-output library: #include<stdio.h>.
 ### Step 3:
-  a. Declare a pointer `ptr` to `int`.  
-  b. Declare integers `n`, `i`, and `sum` (initialize `sum = 0`).
+  Define a union `abc` with the following members:  
+  - `int a`  
+  - `char b`
 ### Step 4:
-  Read the integer `n` from the user (the number of integers to be stored).
+  Declare a union variable `var` of type `abc`.
 ### Step 5:
-  Use the `calloc()` function to allocate memory for `n` integers:  
-  `ptr = calloc(n, sizeof(int))`
+  Declare a pointer `ptr` of type `union abc*`.
 ### Step 6:
-  If `ptr` is not `NULL`, continue to the next step; otherwise, memory allocation failed (the program exits).
+  Assign the address of `var` to `ptr`.
 ### Step 7:
-  For each `i` from `0` to `n - 1`:  
-  a. Read an integer from the user.  
-  b. Store it at memory location `ptr + i`.
+  Store an integer value (e.g., 90) in `var.a`.
 ### Step 8:
-  For each `i` from `0` to `n - 1`:  
-  a. Access the value stored at `ptr + i`.  
-  b. Add it to `sum`.
+  Access and print the value of `a` using the pointer `ptr` in integer format.
 ### Step 9:
-  Print the value of `sum`.
+  Access and print the same value using the pointer `ptr` in character format.
 ### Step 10:
-  Call `free(ptr);` to release the memory allocated by `calloc()`.
-### Step 11:
   Stop
 # Program:
+```
 #include <stdio.h>
-#include <stdlib.h>
 
-int main() {
-    int n, sum = 0;
-    int *arr;
+union abc
+{
+    int a;
+    char b;
+};
 
-    printf("Enter the number of elements: ");
-    scanf("%d", &n);
+int main()
+{
+    union abc var;
+    union abc *ptr;
 
-    arr = (int *)calloc(n, sizeof(int));
-    if (arr == NULL) {
-        printf("Memory allocation failed.\n");
-        return 1;
-    }
+    ptr = &var;
 
-    printf("Enter %d integers:\n", n);
-    for (int i = 0; i < n; i++) {
-        scanf("%d", &arr[i]);
-        sum += arr[i];
-    }
+    var.a = 90;
 
-    printf("Sum = %d\n", sum);
+    printf("Integer value = %d\n", ptr->a);
+    printf("Character value = %c\n", ptr->b);
 
-    free(arr);
     return 0;
 }
-
+```
 # Output:
-Enter the number of elements: 5
-Enter 5 integers:
-10 20 30 40 50
-Sum = 150
+<img width="1461" height="741" alt="image" src="https://github.com/user-attachments/assets/ba09e727-58db-4f50-bafb-703dba054350" />
 
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
 
-# 19AI304-Fundamentals-of-C-Programming-2025-Odd-M5
-# IAPR-5- Module 5 - FoC
-# Ex.No:25
-   Implement a C program that reads a set of integers into an array and displays the array elements using a user-defined function.
-# Date : 
-# Aim:
-  To implement a C program that reads integers into an array and displays the elements using a user-defined function.
-# Algorithm:
-### Step 1:
-  Start
-### Step 2: 
-  Include the standard input-output library: #include<stdio.h>. 
-### Step 3:
-  Declare the function prototype: `void displayArray(int *arr, int size);`
-### Step 4:
-  In the `main()` function, declare an integer array of size 5 and a loop variable.
-### Step 5:
-  Prompt the user to enter the required number of integers.
-### Step 6:
-  Read the integers from the user and store them in the array using a loop.
-### Step 7:
-  Call the `displayArray` function, passing the array and its size as arguments.
-### Step 8:
-  Define the function `displayArray(int *arr, int size)` to print the array elements:  
-  - Loop through the array using either pointer arithmetic (`*(arr + i)`) or array indexing (`arr[i]`).  
-  - Print each element.
-### Step 9:
-  Return to the `main()` function after displaying the array.
-### Step 10:
-  Stop
-# Program:
-#include <stdio.h>
-
-void displayArray(int arr[], int size) {
-    printf("Array elements: ");
-    for (int i = 0; i < size; i++) {
-        printf("%d ", arr[i]);
-    }
-    printf("\n");
-}
-
-int main() {
-    int n;
-
-    printf("Enter the number of elements: ");
-    scanf("%d", &n);
-
-    int arr[n];
-
-    printf("Enter %d integers:\n", n);
-    for (int i = 0; i < n; i++) {
-        scanf("%d", &arr[i]);
-    }
-
-    displayArray(arr, n);
-
-    return 0;
-}
-
-# Output:
-Enter the number of elements: 5
-Enter 5 integers:
-10 20 30 40 50
-Array elements: 10 20 30 40 50 
-
-# Result: 
-Thus, the program was implemented and executed successfully, and the required output was obtained.
